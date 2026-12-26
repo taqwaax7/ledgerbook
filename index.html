@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="description" content="LedgerBook Pro - Executive Personal Accounting & Monthly Expense Register" />
+  <title>LedgerBook Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: #131c2e;
+      --bg-input: #0d1422;
+      --bg-hover: #1a2438;
+      --border: #1f2d45;
+      --border-strong: #2d3f5e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.12);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.12);
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.1);
+      --red: #e11d48;
+      --red-bg: rgba(225, 29, 72, 0.1);
+      --blue: #0284c7;
+      --blue-bg: rgba(2, 132, 199, 0.1);
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.4;
+      padding-bottom: 70px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Header */
+    .header {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); }
+
+    /* Main Container */
+    .main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--bg-hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger {
+      color: var(--red);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-danger:hover { background: var(--red-bg); }
+
+    .select-control, .month-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+    }
+    .filters-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .kpi-card.credit::before { background: var(--green); }
+    .kpi-card.debit::before { background: var(--red); }
+    .kpi-card.balance::before { background: var(--blue); }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-blue { color: var(--blue); }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Ledger Table Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    thead th:last-child { border-right: none; }
+    tbody td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0;
+      vertical-align: middle;
+    }
+    tbody td:last-child { border-right: none; }
+    tbody tr:hover { background: var(--bg-hover); }
+    tbody tr.today-row { background: rgba(99, 102, 241, 0.08); }
+
+    .date-box {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+      min-width: 122px;
+    }
+    .date-main { font-weight: 600; font-size: 12.5px; }
+    .date-day { font-size: 11px; color: var(--text-dim); margin-left: 4px; }
+
+    .mini-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--blue);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .mini-btn:hover { background: var(--blue-bg); }
+    .mini-btn.del { color: var(--red); }
+    .mini-btn.del:hover { background: var(--red-bg); }
+
+    .cell-input, .cell-select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      padding: 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .cell-input::placeholder { color: var(--text-dim); opacity: 0.7; }
+    .cell-input:focus, .cell-select:focus {
+      background: rgba(99, 102, 241, 0.12);
+    }
+    .cell-select {
+      cursor: pointer;
+      min-width: 112px;
+    }
+    .cell-select option {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+    .amt-input {
+      width: 105px;
+      text-align: right;
+      font-weight: 600;
+    }
+    .amt-credit { color: var(--green); }
+    .amt-debit { color: var(--red); }
+
+    .rb-cell {
+      padding: 8px 12px;
+      text-align: right;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 105px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 76px;
+    }
+    .side-body { padding: 14px 16px; }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cat-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+    .cat-name { font-weight: 600; }
+    .cat-amt { font-weight: 700; color: var(--red); }
+    .cat-bar-bg {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #f43f5e);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .empty-msg {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      padding: 14px 6px;
+    }
+
+    .tool-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tool-stack .btn { width: 100%; text-align: center; }
+
+    /* Archive & Analytics View */
+    .hidden { display: none !important; }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .chart-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+    }
+    .chart-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 125px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .bar-pair { display: flex; flex-direction: column; gap: 4px; }
+    .bar-track {
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-in { height: 100%; background: var(--green); border-radius: 99px; }
+    .bar-out { height: 100%; background: var(--red); border-radius: 99px; }
+
+    /* Mobile Bottom Summary Bar */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      z-index: 60;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .archive-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .main { padding: 12px; }
+      .kpi-grid { grid-template-columns: 1fr; gap: 10px; }
+      .kpi-value { font-size: 21px; }
+      .mobile-dock { display: flex; }
+
+      /* Transform ledger table into clean mobile cards (Zero horizontal scroll!) */
+      .ledger-table thead { display: none; }
+      .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table td {
+        display: block;
+        width: 100%;
+      }
+      .ledger-table tbody tr {
+        border-bottom: 2px solid var(--border-strong);
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .ledger-table tbody td {
+        border: none;
+      }
+      .td-date { grid-column: 1 / -1; }
+      .date-box { padding: 0 0 4px 0; border-bottom: 1px dashed var(--border); }
+      .td-detail { grid-column: 1 / -1; }
+      .td-cat { grid-column: 1 / -1; }
+      .td-credit, .td-debit {
+        background: var(--bg-input);
+        border: 1px solid var(--border) !important;
+        border-radius: 8px;
+        padding: 4px 8px !important;
+      }
+      .td-credit::before {
+        content: "CREDIT (+ ₹)";
+        display: block;
+        font-size: 10px;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .td-debit::before {
+        content: "DEBIT (- ₹)";
+        display: block;
+        font-size: 10px;
+        color: var(--red);
+        font-weight: 700;
+      }
+      .amt-input { width: 100%; text-align: left; padding: 4px 0; font-size: 15px; }
+      .cell-input, .cell-select {
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      .td-credit .cell-input, .td-debit .cell-input {
+        background: transparent;
+        border: none;
+        padding: 3px 0;
+      }
+      .td-rb {
+        grid-column: 1 / -1;
+        text-align: right;
+        padding: 2px 0 0 0 !important;
+      }
+      .td-rb::before {
+        content: "Running Bal: ";
+        color: var(--text-dim);
+        font-weight: 500;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">LB</div>
+        <div class="brand-text">
+          <h1>LedgerBook Pro</h1>
+          <div class="save-pill"><span class="save-dot"></span><span id="saveBadge">Auto-Saved</span></div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabSheet">Monthly Sheet</button>
+          <button class="tab-btn" id="tabArchive">Archive & Analytics</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ==================== VIEW 1: MONTHLY SHEET ==================== -->
+    <section id="viewSheet">
+      <div class="controls-bar">
+        <div class="month-nav">
+          <button class="btn" id="prevMonthBtn">Prev</button>
+          <input type="month" id="monthPicker" class="month-input" />
+          <button class="btn" id="nextMonthBtn">Next</button>
+        </div>
+
+        <div class="filters-group">
+          <select id="viewFilter" class="select-control">
+            <option value="all">Show: All Days</option>
+            <option value="filled">Show: Filled Only</option>
+          </select>
+          <select id="catFilter" class="select-control">
+            <option value="ALL">Category: All</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card credit">
+          <div class="kpi-label"><span>Total Credit (Inflow)</span><span class="badge" id="creditCount">0 entries</span></div>
+          <div class="kpi-value mono c-green" id="kpiCredit">₹0</div>
+          <div class="kpi-sub" id="kpiMonthSub">Selected Month</div>
+        </div>
+        <div class="kpi-card debit">
+          <div class="kpi-label"><span>Total Debit (Outflow)</span><span class="badge" id="debitCount">0 entries</span></div>
+          <div class="kpi-value mono c-red" id="kpiDebit">₹0</div>
+          <div class="kpi-sub" id="kpiSpendRate">0% of inflow spent</div>
+        </div>
+        <div class="kpi-card balance">
+          <div class="kpi-label"><span>Net Balance</span><span class="badge" id="savingsBadge">Savings</span></div>
+          <div class="kpi-value mono c-blue" id="kpiBalance">₹0</div>
+          <div class="kpi-sub" id="kpiAvgDaily">Avg ₹0 / day spent</div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- Main Spreadsheet -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" id="sheetHeading">Monthly Register</div>
+            <span class="badge" id="rowCounter">30 Days</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Particulars / Description</th>
+                  <th>Category</th>
+                  <th style="text-align:right;">Credit (₹)</th>
+                  <th style="text-align:right;">Debit (₹)</th>
+                  <th style="text-align:right;">Running Bal</th>
+                </tr>
+              </thead>
+              <tbody id="sheetBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Executive Sidebar -->
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Expense by Category</div>
+              <span class="badge">Auto</span>
+            </div>
+            <div class="side-body">
+              <div class="cat-list" id="catBreakdown"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Data & Backup Tools</div>
+            </div>
+            <div class="side-body">
+              <div class="tool-stack">
+                <button class="btn btn-primary" id="exportCsvBtn">Export Month CSV</button>
+                <button class="btn" id="backupJsonBtn">Backup All Records (.json)</button>
+                <button class="btn" id="restoreJsonBtn">Restore Backup (.json)</button>
+                <input type="file" id="restoreFile" accept=".json" class="hidden" />
+                <button class="btn btn-danger" id="clearMonthBtn">Clear Current Month</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARCHIVE & ANALYTICS ==================== -->
+    <section id="viewArchive" class="hidden">
+      <div class="archive-grid">
+        <div class="kpi-card credit">
+          <div class="kpi-label">All-Time Credit</div>
+          <div class="kpi-value mono c-green" id="allCredit">₹0</div>
+        </div>
+        <div class="kpi-card debit">
+          <div class="kpi-label">All-Time Debit</div>
+          <div class="kpi-value mono c-red" id="allDebit">₹0</div>
+        </div>
+        <div class="kpi-card balance">
+          <div class="kpi-label">All-Time Net Balance</div>
+          <div class="kpi-value mono c-blue" id="allBalance">₹0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Recorded Months</div>
+          <div class="kpi-value mono" id="allMonthsCount">0</div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <!-- Global Search -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Global Record Search (All Months)</div>
+              <span class="badge" id="searchSummary">Type to search</span>
+            </div>
+            <div class="side-body">
+              <input type="text" id="globalSearch" class="search-box" placeholder="Search by item or category (e.g. Food, Clothes, Salary, Petrol)..." />
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Particulars</th>
+                      <th>Category</th>
+                      <th style="text-align:right;">Credit</th>
+                      <th style="text-align:right;">Debit</th>
+                    </tr>
+                  </thead>
+                  <tbody id="searchResultsBody">
+                    <tr><td colspan="5" class="empty-msg">Type a keyword above to search your complete history.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Archive Table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Monthly Ledger Archive</div>
+              <span class="badge">Click any month to open</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th style="text-align:right;">Total Credit</th>
+                    <th style="text-align:right;">Total Debit</th>
+                    <th style="text-align:right;">Net Balance</th>
+                    <th style="text-align:right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="archiveTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Visual Comparison -->
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Credit vs Debit Chart</div>
+            </div>
+            <div class="chart-bars" id="monthlyChart"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Sticky Summary -->
+  <div class="mobile-dock mono">
+    <span>In: <strong class="c-green" id="dockIn">₹0</strong></span>
+    <span>Out: <strong class="c-red" id="dockOut">₹0</strong></span>
+    <span>Bal: <strong class="c-blue" id="dockBal">₹0</strong></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ledgerbook_pro_v2";
+    const THEME_KEY = "ledgerbook_theme_v2";
+    const CATEGORIES = [
+      "Food",
+      "Clothes",
+      "Travel",
+      "Bills & Recharge",
+      "Room / Rent",
+      "Shopping",
+      "Medical",
+      "Salary / Income",
+      "Business / Work",
+      "Family / Transfer",
+      "Other"
+    ];
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    let allData = {};
+    try {
+      allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch { allData = {}; }
+
+    const now = new Date();
+    let curYear = now.getFullYear();
+    let curMonth = now.getMonth();
+
+    // DOM Elements
+    const monthPicker = document.getElementById("monthPicker");
+    const viewFilter = document.getElementById("viewFilter");
+    const catFilter = document.getElementById("catFilter");
+    const sheetBody = document.getElementById("sheetBody");
+    const saveBadge = document.getElementById("saveBadge");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Populate category filter
+    CATEGORIES.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = "Category: " + c;
+      catFilter.appendChild(opt);
+    });
+
+    // Theme Setup
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeToggle.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
+      localStorage.setItem(THEME_KEY, t);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeToggle.onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    };
+
+    // Helpers
+    const getKey = (y, m) => `${y}-${String(m + 1).padStart(2, "0")}`;
+    const fmtINR = (n) => {
+      const sign = n < 0 ? "-" : "";
+      return sign + "₹" + Math.abs(Math.round(n * 100) / 100).toLocaleString("en-IN");
+    };
+
+    let saveTimer;
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+      saveBadge.textContent = "Saving...";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { saveBadge.textContent = "Auto-Saved"; }, 500);
+    }
+
+    function ensureMonth(key, daysInMonth) {
+      if (!allData[key]) allData[key] = {};
+      for (let d = 1; d <= daysInMonth; d++) {
+        if (!Array.isArray(allData[key][d]) || allData[key][d].length === 0) {
+          allData[key][d] = [{ detail: "", category: "Food", credit: "", debit: "" }];
+        }
+      }
+    }
+
+    // Live calculation without resetting input focus
+    function updateCalculations() {
+      const key = getKey(curYear, curMonth);
+      const daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
+      const monthObj = allData[key] || {};
+
+      let totalCredit = 0, totalDebit = 0, creditEntries = 0, debitEntries = 0;
+      let runningBal = 0;
+      const catTotals = {};
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const list = monthObj[d] || [];
+        list.forEach((item, idx) => {
+          const cr = parseFloat(item.credit) || 0;
+          const dr = parseFloat(item.debit) || 0;
+          if (cr > 0) { totalCredit += cr; creditEntries++; }
+          if (dr > 0) {
+            totalDebit += dr;
+            debitEntries++;
+            const cat = item.category || "Other";
+            catTotals[cat] = (catTotals[cat] || 0) + dr;
+          }
+          runningBal += (cr - dr);
+
+          const rbCell = document.getElementById(`rb-${d}-${idx}`);
+          if (rbCell) {
+            if (cr === 0 && dr === 0) {
+              rbCell.textContent = "—";
+              rbCell.style.color = "var(--text-dim)";
+            } else {
+              rbCell.textContent = fmtINR(runningBal);
+              rbCell.style.color = runningBal >= 0 ? "var(--blue)" : "var(--red)";
+            }
+          }
+        });
+      }
+
+      const net = totalCredit - totalDebit;
+      const spendPct = totalCredit > 0 ? Math.round((totalDebit / totalCredit) * 100) : 0;
+      const avgDaily = totalDebit / daysInMonth;
+
+      document.getElementById("kpiCredit").textContent = fmtINR(totalCredit);
+      document.getElementById("kpiDebit").textContent = fmtINR(totalDebit);
+      document.getElementById("kpiBalance").textContent = fmtINR(net);
+      document.getElementById("kpiBalance").className = "kpi-value mono " + (net >= 0 ? "c-blue" : "c-red");
+
+      document.getElementById("creditCount").textContent = `${creditEntries} entries`;
+      document.getElementById("debitCount").textContent = `${debitEntries} entries`;
+      document.getElementById("kpiMonthSub").textContent = `${MONTHS_FULL[curMonth]} ${curYear}`;
+      document.getElementById("kpiSpendRate").textContent = totalCredit > 0 ? `${spendPct}% of inflow spent` : "Add credit to track ratio";
+      document.getElementById("kpiAvgDaily").textContent = `Avg ${fmtINR(avgDaily)} / day spent`;
+      document.getElementById("savingsBadge").textContent = net >= 0 ? "Surplus" : "Deficit";
+
+      // Mobile dock
+      document.getElementById("dockIn").textContent = fmtINR(totalCredit);
+      document.getElementById("dockOut").textContent = fmtINR(totalDebit);
+      document.getElementById("dockBal").textContent = fmtINR(net);
+
+      // Category Breakdown
+      const catBox = document.getElementById("catBreakdown");
+      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      if (sortedCats.length === 0) {
+        catBox.innerHTML = `<div class="empty-msg">No expenses recorded in ${MONTHS[curMonth]} yet.</div>`;
+      } else {
+        catBox.innerHTML = sortedCats.map(([cat, amt]) => {
+          const pct = totalDebit > 0 ? Math.round((amt / totalDebit) * 100) : 0;
+          return `
+            <div>
+              <div class="cat-item-top">
+                <span class="cat-name">${cat} <span style="color:var(--text-dim);font-weight:500;">(${pct}%)</span></span>
+                <span class="cat-amt mono">${fmtINR(amt)}</span>
+              </div>
+              <div class="cat-bar-bg">
+                <div class="cat-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderSheet() {
+      const key = getKey(curYear, curMonth);
+      monthPicker.value = key;
+      const daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
+      ensureMonth(key, daysInMonth);
+
+      document.getElementById("sheetHeading").textContent = `${MONTHS_FULL[curMonth]} ${curYear} — Ledger Sheet`;
+      document.getElementById("rowCounter").textContent = `${daysInMonth} Days`;
+
+      const mode = viewFilter.value;
+      const selectedCat = catFilter.value;
+      const isCurMonthToday = (curYear === now.getFullYear() && curMonth === now.getMonth());
+
+      sheetBody.innerHTML = "";
+      let visibleRows = 0;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(curYear, curMonth, day);
+        const dayStr = `${String(day).padStart(2, "0")} ${MONTHS[curMonth]}`;
+        const weekStr = DAYS[dObj.getDay()];
+        const entries = allData[key][day];
+
+        entries.forEach((entry, idx) => {
+          const hasData = Boolean((entry.detail && entry.detail.trim()) || entry.credit || entry.debit);
+          if (mode === "filled" && !hasData) return;
+          if (selectedCat !== "ALL" && (entry.category || "Other") !== selectedCat) return;
+
+          visibleRows++;
+          const tr = document.createElement("tr");
+          if (isCurMonthToday && day === now.getDate()) tr.classList.add("today-row");
+
+          // Date cell
+          const tdDate = document.createElement("td");
+          tdDate.className = "td-date";
+          const dBox = document.createElement("div");
+          dBox.className = "date-box";
+          if (idx === 0) {
+            dBox.innerHTML = `<span><span class="date-main">${dayStr}</span><span class="date-day">${weekStr}</span></span>`;
+            const addBtn = document.createElement("button");
+            addBtn.className = "mini-btn";
+            addBtn.textContent = "+";
+            addBtn.title = "Add another entry on this date";
+            addBtn.onclick = () => {
+              allData[key][day].push({ detail: "", category: "Food", credit: "", debit: "" });
+              saveData();
+              renderSheet();
+            };
+            dBox.appendChild(addBtn);
+          } else {
+            dBox.innerHTML = `<span class="date-day" style="padding-left:10px;">↳ ${dayStr} (Extra)</span>`;
+            const delBtn = document.createElement("button");
+            delBtn.className = "mini-btn del";
+            delBtn.textContent = "×";
+            delBtn.title = "Remove row";
+            delBtn.onclick = () => {
+              allData[key][day].splice(idx, 1);
+              saveData();
+              renderSheet();
+            };
+            dBox.appendChild(delBtn);
+          }
+          tdDate.appendChild(dBox);
+
+          // Particulars cell
+          const tdDetail = document.createElement("td");
+          tdDetail.className = "td-detail";
+          const inDetail = document.createElement("input");
+          inDetail.type = "text";
+          inDetail.className = "cell-input";
+          inDetail.placeholder = "Particulars (e.g. Lunch, Jeans, Salary...)";
+          inDetail.value = entry.detail || "";
+          inDetail.oninput = (e) => {
+            allData[key][day][idx].detail = e.target.value;
+            saveData();
+          };
+          tdDetail.appendChild(inDetail);
+
+          // Category cell
+          const tdCat = document.createElement("td");
+          tdCat.className = "td-cat";
+          const selCat = document.createElement("select");
+          selCat.className = "cell-select";
+          CATEGORIES.forEach(c => {
+            const o = document.createElement("option");
+            o.value = c;
+            o.textContent = c;
+            if ((entry.category || "Food") === c) o.selected = true;
+            selCat.appendChild(o);
+          });
+          selCat.onchange = (e) => {
+            allData[key][day][idx].category = e.target.value;
+            saveData();
+            updateCalculations();
+          };
+          tdCat.appendChild(selCat);
+
+          // Credit cell
+          const tdCr = document.createElement("td");
+          tdCr.className = "td-credit";
+          const inCr = document.createElement("input");
+          inCr.type = "number";
+          inCr.inputMode = "decimal";
+          inCr.className = "cell-input mono amt-input amt-credit";
+          inCr.placeholder = "0";
+          inCr.value = entry.credit || "";
+          inCr.oninput = (e) => {
+            allData[key][day][idx].credit = e.target.value;
+            saveData();
+            updateCalculations();
+          };
+          tdCr.appendChild(inCr);
+
+          // Debit cell
+          const tdDr = document.createElement("td");
+          tdDr.className = "td-debit";
+          const inDr = document.createElement("input");
+          inDr.type = "number";
+          inDr.inputMode = "decimal";
+          inDr.className = "cell-input mono amt-input amt-debit";
+          inDr.placeholder = "0";
+          inDr.value = entry.debit || "";
+          inDr.oninput = (e) => {
+            allData[key][day][idx].debit = e.target.value;
+            saveData();
+            updateCalculations();
+          };
+          tdDr.appendChild(inDr);
+
+          // Running Balance cell
+          const tdRb = document.createElement("td");
+          tdRb.className = "rb-cell mono td-rb";
+          tdRb.id = `rb-${day}-${idx}`;
+          tdRb.textContent = "—";
+
+          tr.append(tdDate, tdDetail, tdCat, tdCr, tdDr, tdRb);
+          sheetBody.appendChild(tr);
+        });
+      }
+
+      if (visibleRows === 0) {
+        sheetBody.innerHTML = `<tr><td colspan="6" class="empty-msg">No matching entries found for the selected filter.</td></tr>`;
+      }
+
+      updateCalculations();
+    }
+
+    // ==================== ARCHIVE & ANALYTICS ====================
+    function renderArchive() {
+      let grandCredit = 0, grandDebit = 0;
+      const monthRows = [];
+
+      Object.keys(allData).sort().reverse().forEach(key => {
+        const mObj = allData[key];
+        let mCr = 0, mDr = 0, hasAny = false;
+        Object.values(mObj).forEach(entries => {
+          entries.forEach(item => {
+            const cr = parseFloat(item.credit) || 0;
+            const dr = parseFloat(item.debit) || 0;
+            if (cr > 0 || dr > 0 || (item.detail && item.detail.trim())) hasAny = true;
+            mCr += cr;
+            mDr += dr;
+          });
+        });
+        if (hasAny) {
+          grandCredit += mCr;
+          grandDebit += mDr;
+          monthRows.push({ key, mCr, mDr, bal: mCr - mDr });
+        }
+      });
+
+      document.getElementById("allCredit").textContent = fmtINR(grandCredit);
+      document.getElementById("allDebit").textContent = fmtINR(grandDebit);
+      document.getElementById("allBalance").textContent = fmtINR(grandCredit - grandDebit);
+      document.getElementById("allMonthsCount").textContent = monthRows.length;
+
+      // Archive Table
+      const tbody = document.getElementById("archiveTableBody");
+      if (monthRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">No saved months yet. Add entries in Monthly Sheet.</td></tr>`;
+      } else {
+        tbody.innerHTML = monthRows.map(r => {
+          const [y, m] = r.key.split("-").map(Number);
+          const label = `${MONTHS_FULL[m - 1]} ${y}`;
+          return `
+            <tr>
+              <td style="padding:11px 12px;font-weight:600;">${label}</td>
+              <td class="mono c-green" style="padding:11px 12px;text-align:right;">${fmtINR(r.mCr)}</td>
+              <td class="mono c-red" style="padding:11px 12px;text-align:right;">${fmtINR(r.mDr)}</td>
+              <td class="mono ${r.bal >= 0 ? "c-blue" : "c-red"}" style="padding:11px 12px;text-align:right;font-weight:700;">${fmtINR(r.bal)}</td>
+              <td style="padding:8px 12px;text-align:right;">
+                <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="openMonth('${r.key}')">Open</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Monthly Visual Chart
+      const chartBox = document.getElementById("monthlyChart");
+      const maxVal = Math.max(1, ...monthRows.flatMap(r => [r.mCr, r.mDr]));
+      if (monthRows.length === 0) {
+        chartBox.innerHTML = `<div class="empty-msg">Chart appears once data is entered.</div>`;
+      } else {
+        chartBox.innerHTML = monthRows.slice(0, 12).map(r => {
+          const [y, m] = r.key.split("-").map(Number);
+          const wIn = Math.round((r.mCr / maxVal) * 100);
+          const wOut = Math.round((r.mDr / maxVal) * 100);
+          return `
+            <div class="chart-row">
+              <strong>${MONTHS[m - 1]} ${String(y).slice(2)}</strong>
+              <div class="bar-pair">
+                <div class="bar-track"><div class="bar-in" style="width:${wIn}%"></div></div>
+                <div class="bar-track"><div class="bar-out" style="width:${wOut}%"></div></div>
+              </div>
+              <div class="mono" style="text-align:right;font-size:11px;">
+                <div class="c-green">+${fmtINR(r.mCr)}</div>
+                <div class="c-red">-${fmtINR(r.mDr)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    window.openMonth = function(key) {
+      const [y, m] = key.split("-").map(Number);
+      curYear = y;
+      curMonth = m - 1;
+      switchTab("sheet");
+      renderSheet();
+    };
+
+    // Global Search
+    document.getElementById("globalSearch").oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const tbody = document.getElementById("searchResultsBody");
+      const badge = document.getElementById("searchSummary");
+
+      if (!q) {
+        badge.textContent = "Type to search";
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">Type a keyword above to search your complete history.</td></tr>`;
+        return;
+      }
+
+      let matches = [];
+      let sumCr = 0, sumDr = 0;
+
+      Object.keys(allData).sort().reverse().forEach(key => {
+        const [y, m] = key.split("-").map(Number);
+        Object.keys(allData[key]).sort((a, b) => b - a).forEach(day => {
+          allData[key][day].forEach(item => {
+            const text = `${item.detail || ""} ${item.category || ""}`.toLowerCase();
+            if (text.includes(q) && (item.detail || item.credit || item.debit)) {
+              const cr = parseFloat(item.credit) || 0;
+              const dr = parseFloat(item.debit) || 0;
+              sumCr += cr; sumDr += dr;
+              matches.push({
+                date: `${String(day).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`,
+                detail: item.detail || "—",
+                category: item.category || "Other",
+                cr, dr
+              });
+            }
+          });
+        });
+      });
+
+      badge.textContent = `${matches.length} found | In: ${fmtINR(sumCr)} | Out: ${fmtINR(sumDr)}`;
+      if (matches.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">No records matched "${q}".</td></tr>`;
+      } else {
+        tbody.innerHTML = matches.slice(0, 100).map(m => `
+          <tr>
+            <td style="padding:9px 10px;white-space:nowrap;">${m.date}</td>
+            <td style="padding:9px 10px;">${m.detail}</td>
+            <td style="padding:9px 10px;"><span class="badge">${m.category}</span></td>
+            <td class="mono c-green" style="padding:9px 10px;text-align:right;">${m.cr ? fmtINR(m.cr) : "—"}</td>
+            <td class="mono c-red" style="padding:9px 10px;text-align:right;">${m.dr ? fmtINR(m.dr) : "—"}</td>
+          </tr>
+        `).join("");
+      }
+    };
+
+    // Tabs
+    function switchTab(tab) {
+      const isSheet = tab === "sheet";
+      document.getElementById("viewSheet").classList.toggle("hidden", !isSheet);
+      document.getElementById("viewArchive").classList.toggle("hidden", isSheet);
+      document.getElementById("tabSheet").classList.toggle("active", isSheet);
+      document.getElementById("tabArchive").classList.toggle("active", !isSheet);
+      if (!isSheet) renderArchive();
+    }
+    document.getElementById("tabSheet").onclick = () => switchTab("sheet");
+    document.getElementById("tabArchive").onclick = () => switchTab("archive");
+
+    // Month Navigation
+    document.getElementById("prevMonthBtn").onclick = () => {
+      curMonth--;
+      if (curMonth < 0) { curMonth = 11; curYear--; }
+      renderSheet();
+    };
+    document.getElementById("nextMonthBtn").onclick = () => {
+      curMonth++;
+      if (curMonth > 11) { curMonth = 0; curYear++; }
+      renderSheet();
+    };
+    monthPicker.onchange = (e) => {
+      if (!e.target.value) return;
+      const [y, m] = e.target.value.split("-").map(Number);
+      curYear = y; curMonth = m - 1;
+      renderSheet();
+    };
+    viewFilter.onchange = renderSheet;
+    catFilter.onchange = renderSheet;
+
+    // Export CSV
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const key = getKey(curYear, curMonth);
+      const mObj = allData[key] || {};
+      let rows = [["Date", "Particulars", "Category", "Credit (INR)", "Debit (INR)"]];
+      let crT = 0, drT = 0;
+
+      Object.keys(mObj).sort((a, b) => a - b).forEach(day => {
+        mObj[day].forEach(item => {
+          if (item.detail || item.credit || item.debit) {
+            const dStr = `${String(day).padStart(2, "0")}-${MONTHS[curMonth]}-${curYear}`;
+            const cr = parseFloat(item.credit) || 0;
+            const dr = parseFloat(item.debit) || 0;
+            crT += cr; drT += dr;
+            rows.push([dStr, `"${(item.detail || "").replace(/"/g, '""')}"`, item.category || "Other", cr, dr]);
+          }
+        });
+      });
+
+      rows.push(["TOTAL", "", "", crT, drT]);
+      rows.push(["NET BALANCE", "", "", crT - drT, ""]);
+
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `LedgerBook_${key}.csv`;
+      a.click();
+    };
+
+    // Backup & Restore JSON
+    document.getElementById("backupJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(allData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `LedgerBook_FullBackup_${getKey(now.getFullYear(), now.getMonth())}.json`;
+      a.click();
+    };
+
+    const restoreFile = document.getElementById("restoreFile");
+    document.getElementById("restoreJsonBtn").onclick = () => restoreFile.click();
+    restoreFile.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid file");
+          allData = parsed;
+          saveData();
+          renderSheet();
+          alert("Backup restored successfully!");
+        } catch {
+          alert("Invalid backup file. Please select a valid LedgerBook .json file.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    };
+
+    // Clear Current Month
+    document.getElementById("clearMonthBtn").onclick = () => {
+      const key = getKey(curYear, curMonth);
+      if (confirm(`Clear all entries for ${MONTHS_FULL[curMonth]} ${curYear}?`)) {
+        delete allData[key];
+        saveData();
+        renderSheet();
+      }
+    };
+
+    // Register Service Worker for Offline PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    renderSheet();
+  </script>
+</body>
+</html>

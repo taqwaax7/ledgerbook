@@ -1,0 +1,19 @@
+{
+  "name": "LedgerBook Pro - Expense & Accounting",
+  "short_name": "LedgerBook",
+  "description": "Executive personal accounting and monthly expense ledger.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090d16",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
